@@ -20,7 +20,7 @@
     "inflection": "^3.0.2",
     "isbinaryfile": "^5.0.7",
     "lodash": "^4.17.23",
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^15.0.3",
     "markdown-it-terminal": "^0.4.0",
     "minimatch": "^10.1.1",
     "promise.hash.helper": "^1.0.8",
