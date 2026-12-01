@@ -108,7 +108,7 @@
     "is-git-url": "^1.0.0",
     "is-language-code": "^5.2.2",
     "lodash": "^4.18.1",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.0.3",
     "markdown-it-terminal": "^0.4.0",
     "minimatch": "^10.2.6",
     "morgan": "^1.12.1",
