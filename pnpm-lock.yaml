@@ -25,6 +25,9 @@ importers:
       '@ember-tooling/classic-build-app-blueprint':
         specifier: workspace:*
         version: link:packages/app-blueprint
+      '@ember/addon-blueprint':
+        specifier: ^0.23.1
+        version: 0.23.1
       '@ember/app-blueprint':
         specifier: ~7.6.0-alpha.1
         version: 7.6.0-alpha.1
@@ -663,6 +666,9 @@ packages:
     resolution: {integrity: sha512-v9kIhKwjeZThiWrLmj0y17CWoyddASLj9O2yvbZkbvw/N3rWOYy9zkV66ursAoVr0mV15bL8g0c4QZUE6cdDoQ==}
     engines: {node: '>=0.1.95'}
     hasBin: true
+
+  '@ember/addon-blueprint@0.23.1':
+    resolution: {integrity: sha512-aDFwEyTobnHRI2OH5ziPYsz7K1KQ9LOwXymHFhUwZQLrG8fLAKw8UPIxGOtnVdohVrAS1v6bs0Ag7U+DAz61PA==}
 
   '@ember/app-blueprint@7.6.0-alpha.1':
     resolution: {integrity: sha512-WYd5HXK0UOTnYgprdQ0dpjaQvE70bMYhtD86D6QjFdXrkFEf+NBFCpO7c420dcrMZvs4A4fGDfpG4aeuV9/awQ==}
@@ -6360,6 +6366,10 @@ snapshots:
     dependencies:
       exec-sh: 0.3.6
       minimist: 1.2.8
+
+  '@ember/addon-blueprint@0.23.1':
+    dependencies:
+      sort-package-json: 3.7.1
 
   '@ember/app-blueprint@7.6.0-alpha.1':
     dependencies:

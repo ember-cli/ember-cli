@@ -1,6 +1,7 @@
 'use strict';
 
 const ember = require('../helpers/ember');
+const { classicAddonBlueprintPath } = require('../helpers-internal/blueprint');
 let root = process.cwd();
 const Blueprint = require('@ember-tooling/blueprint-model');
 const BlueprintNpmTask = require('ember-cli-internal-test-helpers/lib/helpers/disable-npm-on-blueprint');
@@ -30,7 +31,7 @@ describe('Acceptance: ember generate in-addon-dummy', function () {
   });
 
   function initAddon() {
-    return ember(['addon', 'my-addon', '--skip-npm']);
+    return ember(['addon', 'my-addon', '--skip-npm', `--blueprint=${classicAddonBlueprintPath}`]);
   }
 
   function generateInAddon(args) {
@@ -85,37 +86,79 @@ describe('Acceptance: ember generate in-addon-dummy', function () {
   describe('--lang', function () {
     // Good: Correct Usage
     it('ember addon foo --lang=(valid code): no message + set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=en-US']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=en-US',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html lang="en-US">');
     });
 
     // Edge Case: both valid code AND programming language abbreviation, possible misuse
     it('ember addon foo --lang=(valid code + programming language abbreviation): emit warning + set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=css']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=css',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html lang="css">');
     });
 
     // Misuse: possibly an attempt to set app programming language
     it('ember addon foo --lang=(programming language): emit warning + do not set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=JavaScript']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=JavaScript',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html>');
     });
 
     // Misuse: possibly an attempt to set app programming language
     it('ember addon foo --lang=(programming language abbreviation): emit warning + do not set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=JS']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=JS',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html>');
     });
 
     // Misuse: possibly an attempt to set app programming language
     it('ember addon foo --lang=(programming language file extension): emit warning + do not set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=.js']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=.js',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html>');
     });
 
     // Misuse: Invalid Country Code
     it('ember addon foo --lang=(invalid code): emit warning + do not set `lang` in index.html', async function () {
-      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--lang=en-UK']);
+      await ember([
+        'addon',
+        'foo',
+        '--skip-npm',
+        '--skip-git',
+        '--lang=en-UK',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       expect(file('tests/dummy/app/index.html')).to.contain('<html>');
     });
   });

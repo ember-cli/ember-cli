@@ -1,6 +1,7 @@
 'use strict';
 
 const ember = require('../helpers/ember');
+const { classicAddonBlueprintPath } = require('../helpers-internal/blueprint');
 const path = require('path');
 const fs = require('fs-extra');
 let root = process.cwd();
@@ -32,7 +33,7 @@ describe('Acceptance: ember generate in-addon', function () {
   });
 
   function initAddon(name) {
-    return ember(['addon', name, '--skip-npm']);
+    return ember(['addon', name, '--skip-npm', `--blueprint=${classicAddonBlueprintPath}`]);
   }
 
   function generateInAddon(args) {
