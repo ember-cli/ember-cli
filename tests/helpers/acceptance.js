@@ -136,8 +136,15 @@ async function createAndInstallTestTargets(projectName, options) {
   let outputDir = await tmp.dir({ unsafeCleanup: true });
 
   let command = options?.command ?? 'new';
+  let flags = ['--skip-npm', `--directory=${outputDir.path}`];
 
-  let result = await applyCommand(command, projectName, '--skip-npm', `--directory=${outputDir.path}`);
+  if (command === 'addon') {
+    // `ember addon` generates a v2 addon by default, these targets are for testing classic addons
+    let classicAddonBlueprint = path.dirname(require.resolve('@ember-tooling/classic-build-addon-blueprint'));
+    flags.push(`--blueprint=${classicAddonBlueprint}`);
+  }
+
+  let result = await applyCommand(command, projectName, ...flags);
 
   // we need to link these packages before we try to run pnpm install so it always uses the current version of ember-cli and the sub-packages
   for (let pkg of ['.', 'packages/app-blueprint', 'packages/addon-blueprint']) {

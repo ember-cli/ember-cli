@@ -4,6 +4,7 @@ const tmp = require('tmp-promise');
 const { execa } = require('execa');
 const { join, resolve } = require('node:path');
 const ember = require('../helpers/ember');
+const { classicAddonBlueprintPath } = require('../helpers-internal/blueprint');
 
 const emberCliRoot = resolve(join(__dirname, '../..'));
 const root = process.cwd();
@@ -24,14 +25,21 @@ describe('Acceptance: ember addon (slow)', function () {
 
   describe('ember addon', function () {
     it('generates a new addon with no linting errors', async function () {
-      await ember(['addon', 'foo-addon', '--pnpm', '--skip-npm']);
+      await ember(['addon', 'foo-addon', '--pnpm', '--skip-npm', `--blueprint=${classicAddonBlueprintPath}`]);
       // link current version of ember-cli in the newly generated app
       await execa('pnpm', ['link', emberCliRoot]);
       await execa('pnpm', ['lint'], { cwd: join(tmpDir, 'foo-addon') });
     });
 
     it('generates a new TS addon with no linting errors', async function () {
-      await ember(['addon', 'foo-addon', '--pnpm', '--typescript', '--skip-npm']);
+      await ember([
+        'addon',
+        'foo-addon',
+        '--pnpm',
+        '--typescript',
+        '--skip-npm',
+        `--blueprint=${classicAddonBlueprintPath}`,
+      ]);
       // link current version of ember-cli in the newly generated app
       await execa('pnpm', ['link', emberCliRoot]);
       await execa('pnpm', ['lint'], { cwd: join(tmpDir, 'foo-addon') });

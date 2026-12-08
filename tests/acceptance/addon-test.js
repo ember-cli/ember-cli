@@ -18,9 +18,16 @@ const {
   checkEmberCLIBuild,
 } = require('../helpers-internal/fixtures');
 
+const { classicAddonBlueprintPath, confirmV2AddonBlueprint } = require('../helpers-internal/blueprint');
+const { isExperimentEnabled } = require('@ember-tooling/blueprint-model/utilities/experiments');
+
 let root = process.cwd();
 
-describe('Acceptance: ember addon', function () {
+function emberAddon(args) {
+  return ember(['addon', ...args, `--blueprint=${classicAddonBlueprintPath}`]);
+}
+
+describe('Acceptance: ember addon (classic blueprint)', function () {
   this.timeout(300000);
 
   let ORIGINAL_PROCESS_ENV_CI;
@@ -46,7 +53,7 @@ describe('Acceptance: ember addon', function () {
   it('ember addon with --directory uses given directory name and has correct package name', async function () {
     let workdir = process.cwd();
 
-    await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--directory=bar']);
+    await emberAddon(['foo', '--skip-npm', '--skip-git', '--directory=bar']);
 
     expect(dir(path.join(workdir, 'foo'))).to.not.exist;
     expect(dir(path.join(workdir, 'bar'))).to.exist;
@@ -60,7 +67,7 @@ describe('Acceptance: ember addon', function () {
   });
 
   it('ember addon @foo/bar when parent directory does not contain `foo`', async function () {
-    await ember(['addon', '@foo/bar', '--skip-npm', '--skip-git']);
+    await emberAddon(['@foo/bar', '--skip-npm', '--skip-git']);
 
     let directoryName = path.basename(process.cwd());
 
@@ -75,7 +82,7 @@ describe('Acceptance: ember addon', function () {
     fs.mkdirsSync(scopedDirectoryPath);
     process.chdir(scopedDirectoryPath);
 
-    await ember(['addon', '@foo/bar', '--skip-npm', '--skip-git']);
+    await emberAddon(['@foo/bar', '--skip-npm', '--skip-git']);
 
     let directoryName = path.basename(process.cwd());
 
@@ -86,13 +93,13 @@ describe('Acceptance: ember addon', function () {
   });
 
   it('ember addon generates the correct directory name in `CONTRIBUTING.md` for scoped package names', async function () {
-    await ember(['addon', '@foo/bar', '--skip-npm', '--skip-git']);
+    await emberAddon(['@foo/bar', '--skip-npm', '--skip-git']);
 
     expect(file('CONTRIBUTING.md')).to.match(/- `cd foo-bar`/);
   });
 
   it('addon defaults', async function () {
-    await ember(['addon', 'foo', '--skip-npm', '--skip-git']);
+    await emberAddon(['foo', '--skip-npm', '--skip-git']);
 
     let namespace = 'addon';
     let fixturePath = `${namespace}/defaults`;
@@ -134,7 +141,7 @@ describe('Acceptance: ember addon', function () {
   });
 
   it('addon + yarn + welcome', async function () {
-    await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--yarn', '--welcome']);
+    await emberAddon(['foo', '--skip-npm', '--skip-git', '--yarn', '--welcome']);
 
     let fixturePath = 'addon/yarn';
 
@@ -158,7 +165,7 @@ describe('Acceptance: ember addon', function () {
   });
 
   it('addon + pnpm + welcome', async function () {
-    await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--pnpm', '--welcome']);
+    await emberAddon(['foo', '--skip-npm', '--skip-git', '--pnpm', '--welcome']);
 
     let fixturePath = 'addon/pnpm';
 
@@ -183,14 +190,14 @@ describe('Acceptance: ember addon', function () {
   });
 
   it('addon - no CI provider', async function () {
-    await ember(['addon', 'foo', '--ci-provider=none', '--skip-install', '--skip-git']);
+    await emberAddon(['foo', '--ci-provider=none', '--skip-install', '--skip-git']);
 
     expect(file('.github/workflows/ci.yml')).to.not.exist;
     expect(file('tests/dummy/config/ember-cli-update.json')).to.include('--ci-provider=none');
   });
 
   it('addon + typescript', async function () {
-    await ember(['addon', 'foo', '--typescript', '--skip-npm', '--skip-git', '--yarn']);
+    await emberAddon(['foo', '--typescript', '--skip-npm', '--skip-git', '--yarn']);
 
     let fixturePath = 'addon/typescript';
 
@@ -215,5 +222,70 @@ describe('Acceptance: ember addon', function () {
     checkFileWithJSONReplacement(fixturePath, 'package.json', 'devDependencies.ember-cli', `~${currentVersion}`);
     checkEmberCLIBuild(fixturePath, 'ember-cli-build.js');
     checkEslintConfig(fixturePath);
+  });
+});
+
+describe('Acceptance: ember addon', function () {
+  this.timeout(300000);
+
+  beforeEach(async function () {
+    const { path } = await tmp.dir();
+
+    process.chdir(path);
+  });
+
+  afterEach(function () {
+    process.chdir(root);
+  });
+
+  describe('Experiment(VITE)', function () {
+    before(function () {
+      if (!isExperimentEnabled('VITE')) {
+        this.skip();
+      }
+    });
+
+    it('uses @ember/addon-blueprint by default', async function () {
+      await ember(['addon', 'foo', '--skip-npm', '--skip-git']);
+
+      confirmV2AddonBlueprint();
+
+      let pkgJson = fs.readJsonSync('package.json');
+      expect(pkgJson.name).to.equal('foo');
+      expect(file('tsconfig.json')).to.not.exist;
+      expect(file('.github/workflows/ci.yml')).to.exist;
+    });
+
+    it('supports --typescript', async function () {
+      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--typescript']);
+
+      confirmV2AddonBlueprint();
+
+      expect(file('tsconfig.json')).to.exist;
+      expect(file('src/index.ts')).to.exist;
+    });
+
+    it('supports --ci-provider=none', async function () {
+      await ember(['addon', 'foo', '--skip-npm', '--skip-git', '--ci-provider=none']);
+
+      confirmV2AddonBlueprint();
+
+      expect(file('.github/workflows/ci.yml')).to.not.exist;
+    });
+  });
+
+  describe('without Experiment(VITE)', function () {
+    before(function () {
+      if (isExperimentEnabled('VITE')) {
+        this.skip();
+      }
+    });
+
+    it('uses the classic addon blueprint by default', async function () {
+      await ember(['addon', 'foo', '--skip-npm', '--skip-git']);
+
+      expect(file('ember-cli-build.js')).to.exist;
+      expect(dir('tests/dummy')).to.exist;
+    });
   });
 });
