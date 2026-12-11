@@ -5,36 +5,32 @@ const fs = require('fs-extra');
 
 const { isExperimentEnabled } = require('@ember-tooling/blueprint-model/utilities/experiments');
 const runCommand = require('../helpers/run-command');
-const acceptance = require('../helpers/acceptance');
+const { createAndInstallTestTargets } = require('../helpers/acceptance');
 const copyFixtureFiles = require('../helpers/copy-fixture-files');
 const DistChecker = require('../helpers/dist-checker');
-let createTestTargets = acceptance.createTestTargets;
-let teardownTestTargets = acceptance.teardownTestTargets;
-let linkDependencies = acceptance.linkDependencies;
-let cleanupRun = acceptance.cleanupRun;
 
 const { expect } = require('chai');
 const { dir, file } = require('chai-files');
 
+let root = path.resolve(__dirname, '..', '..');
+
 let appName = 'some-cool-app';
 let appRoot;
+let testSetup;
 
 describe('Acceptance: brocfile-smoke-test', function () {
   this.timeout(500000);
 
-  before(function () {
-    return createTestTargets(appName);
+  beforeEach(async function () {
+    testSetup = await createAndInstallTestTargets(appName);
+    appRoot = testSetup.path;
+    process.chdir(appRoot);
   });
 
-  after(teardownTestTargets);
-
-  beforeEach(function () {
-    appRoot = linkDependencies(appName);
-  });
-
-  afterEach(function () {
+  afterEach(async function () {
     runCommand.killAll();
-    cleanupRun(appName);
+    process.chdir(root);
+    await testSetup.cleanup();
     expect(dir(appRoot)).to.not.exist;
   });
 
