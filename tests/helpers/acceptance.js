@@ -8,6 +8,7 @@ const tmp = require('tmp-promise');
 const { execa } = require('execa');
 
 const runCommand = require('./run-command');
+const patchEmbroiderVite = require('./patch-embroider-vite');
 const hasGlobalYarn = require('../helpers/has-global-yarn');
 
 let root = path.resolve(__dirname, '..', '..');
@@ -112,6 +113,7 @@ function linkDependencies(projectName) {
 
   let nodeModulesPath = path.join(runFixture, 'node_modules');
   symlinkOrCopySync(path.join(packageCache.get('node'), 'node_modules'), nodeModulesPath);
+  patchEmbroiderVite(runFixture);
 
   process.chdir(runFixture);
 
@@ -151,6 +153,8 @@ async function createAndInstallTestTargets(projectName, options) {
     preferLocal: true,
     cwd: outputDir.path,
   });
+
+  patchEmbroiderVite(outputDir.path);
 
   return {
     result,
