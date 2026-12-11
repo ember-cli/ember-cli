@@ -26,8 +26,8 @@ importers:
         specifier: workspace:*
         version: link:packages/app-blueprint
       '@ember/app-blueprint':
-        specifier: ~7.4.0
-        version: 7.4.0
+        specifier: 7.5.0-beta.1
+        version: 7.5.0-beta.1
       '@pnpm/find-workspace-dir':
         specifier: ^1000.1.5
         version: 1000.1.5
@@ -345,7 +345,7 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0
       supertest:
-        specifier: ^7.3.1
+        specifier: ^7.3.2
         version: 7.3.2
       testdouble:
         specifier: ^3.23.0
@@ -608,8 +608,8 @@ packages:
   '@ember-tooling/blueprint-model@0.7.1':
     resolution: {integrity: sha512-UqibAm7MWkSNdAnBfq2i36jaQpUjCvhdcRFiT+oWWXer5WgaoYFVJ+kHs5Ux2i42kCWjsztercepOEm+BhOyQw==}
 
-  '@ember/app-blueprint@7.4.0':
-    resolution: {integrity: sha512-yZeXUaVwjU75ga9F66ME4+Jv67Bzpxs4UlONpU+WFQ8676LZWUGhwLwm92Ob/ZniC6ahAx5Iy7iyFixRG98Stw==}
+  '@ember/app-blueprint@7.5.0-beta.1':
+    resolution: {integrity: sha512-ACLKFLiv8C4Bd+fuRzKYPyqExBTsk5S3lknZ5ci6gCpdKwMydvn38EIJ4KJ/Hqtpzl+csWAC9OS5yIaAY4OPOQ==}
 
   '@embroider/shared-internals@2.9.2':
     resolution: {integrity: sha512-d96ub/WkS1Gx6dRDxZ0mCRPwFAHIMlMr2iti6uTYxTFzC85Wgt6j7bYr6ppkEuwEwKQVyzKRT0kTsJz6P74caQ==}
@@ -6331,7 +6331,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember/app-blueprint@7.4.0':
+  '@ember/app-blueprint@7.5.0-beta.1':
     dependencies:
       ejs: 3.1.10
       ember-cli-string-utils: 1.1.0
