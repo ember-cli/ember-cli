@@ -506,9 +506,16 @@ module.exports = function() {
       await expect(execa('eslint', ['.'], { cwd: appRoot, preferLocal: true })).to.eventually.be.rejectedWith(
         `${componentName}.js`
       );
-      await expect(
-        execa('ember-template-lint', ['.'], { cwd: appRoot, preferLocal: true })
-      ).to.eventually.be.rejectedWith(`${componentName}.hbs`);
+
+      /**
+       * The Vite app blueprint lints templates through ESLint,
+       * so the test app does not have `ember-template-lint`.
+       */
+      if (!isExperimentEnabled('VITE')) {
+        await expect(
+          execa('ember-template-lint', ['.'], { cwd: appRoot, preferLocal: true })
+        ).to.eventually.be.rejectedWith(`${componentName}.hbs`);
+      }
     });
 
     skipIf(isExperimentEnabled('VITE'))('does fix lint errors with --lint-fix', async function () {

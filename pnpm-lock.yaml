@@ -26,8 +26,8 @@ importers:
         specifier: workspace:*
         version: link:packages/app-blueprint
       '@ember/app-blueprint':
-        specifier: 7.5.0-beta.1
-        version: 7.5.0-beta.1
+        specifier: ~7.6.0-beta.1
+        version: 7.6.0-beta.1
       '@pnpm/find-workspace-dir':
         specifier: ^1000.1.5
         version: 1000.1.5
@@ -80,8 +80,8 @@ importers:
         specifier: ^5.6.2
         version: 5.6.2
       ci-info:
-        specifier: ^4.4.0
-        version: 4.4.0
+        specifier: ^4.5.0
+        version: 4.5.0
       clean-base-url:
         specifier: ^1.0.0
         version: 1.0.0
@@ -95,8 +95,8 @@ importers:
         specifier: ^3.1.2
         version: 3.1.2
       content-tag:
-        specifier: ^4.2.1
-        version: 4.2.1
+        specifier: ^4.3.0
+        version: 4.3.0
       core-object:
         specifier: ^3.1.5
         version: 3.1.5
@@ -131,8 +131,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       filesize:
-        specifier: ^11.0.30
-        version: 11.0.32
+        specifier: ^11.0.35
+        version: 11.0.36
       find-up:
         specifier: ^8.0.0
         version: 8.0.0
@@ -303,8 +303,8 @@ importers:
         specifier: ^8.57.1
         version: 8.57.1
       eslint-config-prettier:
-        specifier: ^10.1.8
-        version: 10.1.8(eslint@8.57.1)
+        specifier: ^10.1.9
+        version: 10.2.0(eslint@8.57.1)
       eslint-plugin-chai-expect:
         specifier: ^3.1.0
         version: 3.1.0(eslint@8.57.1)
@@ -608,8 +608,8 @@ packages:
   '@ember-tooling/blueprint-model@0.7.1':
     resolution: {integrity: sha512-UqibAm7MWkSNdAnBfq2i36jaQpUjCvhdcRFiT+oWWXer5WgaoYFVJ+kHs5Ux2i42kCWjsztercepOEm+BhOyQw==}
 
-  '@ember/app-blueprint@7.5.0-beta.1':
-    resolution: {integrity: sha512-ACLKFLiv8C4Bd+fuRzKYPyqExBTsk5S3lknZ5ci6gCpdKwMydvn38EIJ4KJ/Hqtpzl+csWAC9OS5yIaAY4OPOQ==}
+  '@ember/app-blueprint@7.6.0-beta.1':
+    resolution: {integrity: sha512-ef1EauJcWArlPUFYd2BzCkWTiNU4ZpVy7PE/tSQWtcl8mwDQdbcLW39GMRITighKqps1I7NJUatsBzfpQoGJlw==}
 
   '@embroider/shared-internals@2.9.2':
     resolution: {integrity: sha512-d96ub/WkS1Gx6dRDxZ0mCRPwFAHIMlMr2iti6uTYxTFzC85Wgt6j7bYr6ppkEuwEwKQVyzKRT0kTsJz6P74caQ==}
@@ -1796,8 +1796,8 @@ packages:
     resolution: {integrity: sha512-bIomtDF5KGpdogkLd9VspvFzk9KfpyyGlS8YFVZl7TGPBHL5snIOnxeshwVgPteQ9b4Eydl+pVbIyE1DcvCWgQ==}
     engines: {node: '>=10'}
 
-  ci-info@4.4.0:
-    resolution: {integrity: sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg==}
+  ci-info@4.5.0:
+    resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
     engines: {node: '>=8'}
 
   class-utils@0.3.6:
@@ -2103,8 +2103,8 @@ packages:
     resolution: {integrity: sha512-e+H0ZXHSWYrENhQzw1LPuP4oF5MzVKmDU6d3hxlvaPEYLLg62MxtQNPRx4SYSuYJSBUgnQIG4HIN2tEtNv7Dog==}
     engines: {node: '>=18'}
 
-  content-tag@4.2.1:
-    resolution: {integrity: sha512-DZwqYmBVGfCrybcMpXv5y5wkbicXZ5zlktIy4hH4EE3q/Sk3W2SRENJa3re+Ak8aegoKgOPCGZSuFmbQQ+h+GQ==}
+  content-tag@4.3.0:
+    resolution: {integrity: sha512-SJEtsq8d2OyV/uzv0L48yEbsAL62HOfHg+t2pq3c86Xess39ujW+Uf/zO0Lec4Ny0wwbcxCLPcs99ZYA/Fv1QQ==}
 
   content-type@1.0.5:
     resolution: {integrity: sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==}
@@ -2538,8 +2538,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.1.8:
-    resolution: {integrity: sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -2779,8 +2779,8 @@ packages:
   filelist@1.0.4:
     resolution: {integrity: sha512-w1cEuf3S+DrLCQL7ET6kz+gmlJdbq9J7yXCSjK/OZCPA+qEN1WyF4ZAf0YYJa4/shHJra2t/d/r8SV4Ji+x+8Q==}
 
-  filesize@11.0.32:
-    resolution: {integrity: sha512-XDm8d3VpwwIknUHaO+eZ79opT+do/j4jeST4JD4ip3QMncAy7UK1Qc+Bifly4FVkeXylM4wvKVAJrcsA0Hbm4A==}
+  filesize@11.0.36:
+    resolution: {integrity: sha512-Vz9v7EIcWoGpx2DSSeioLAuoh55BcjJ1LuP/LcfcskVyTUpMew3jRxtqWk55zdCoqvReh3hKWHH6FLjtlzoO0g==}
     engines: {node: '>= 10.8.0'}
 
   fill-range@4.0.0:
@@ -6311,7 +6311,7 @@ snapshots:
     dependencies:
       babel-remove-types: 2.0.0
       chalk: 5.6.2
-      content-tag: 4.2.1
+      content-tag: 4.3.0
       core-object: 3.1.5
       diff: 8.0.4
       ember-cli-normalize-entity-name: 1.0.0
@@ -6331,7 +6331,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember/app-blueprint@7.5.0-beta.1':
+  '@ember/app-blueprint@7.6.0-beta.1':
     dependencies:
       ejs: 3.1.10
       ember-cli-string-utils: 1.1.0
@@ -7885,7 +7885,7 @@ snapshots:
 
   chownr@2.0.0: {}
 
-  ci-info@4.4.0: {}
+  ci-info@4.5.0: {}
 
   class-utils@0.3.6:
     dependencies:
@@ -8070,7 +8070,7 @@ snapshots:
 
   content-disposition@2.0.1: {}
 
-  content-tag@4.2.1: {}
+  content-tag@4.3.0: {}
 
   content-type@1.0.5: {}
 
@@ -8528,7 +8528,7 @@ snapshots:
       eslint: 8.57.1
       semver: 7.8.6
 
-  eslint-config-prettier@10.1.8(eslint@8.57.1):
+  eslint-config-prettier@10.2.0(eslint@8.57.1):
     dependencies:
       eslint: 8.57.1
 
@@ -8914,7 +8914,7 @@ snapshots:
     dependencies:
       minimatch: 5.1.6
 
-  filesize@11.0.32: {}
+  filesize@11.0.36: {}
 
   fill-range@4.0.0:
     dependencies:
