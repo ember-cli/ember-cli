@@ -1,5 +1,25 @@
 # ember-cli Changelog
 
+## Release (2026-12-15)
+
+* ember-cli 7.6.0-beta.1 (minor)
+* @ember-tooling/classic-build-addon-blueprint 7.6.0-beta.1 (minor)
+* @ember-tooling/classic-build-app-blueprint 7.6.0-beta.1 (minor)
+
+#### :rocket: Enhancement
+* `ember-cli`, `@ember-tooling/classic-build-addon-blueprint`, `@ember-tooling/classic-build-app-blueprint`
+  * [#11103](https://github.com/ember-cli/ember-cli/pull/11103) Prepare 7.6-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#11099](https://github.com/ember-cli/ember-cli/pull/11099) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#11085](https://github.com/ember-cli/ember-cli/pull/11085) Prepare 7.6-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### :house: Internal
+* `ember-cli`
+  * [#11104](https://github.com/ember-cli/ember-cli/pull/11104) Fix --no-lint-fix smoke test for the 7.6 beta blueprint ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 2
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
 ## Release (2026-12-11)
 
 * ember-cli 7.5.0 (minor)
