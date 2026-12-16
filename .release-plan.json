@@ -2,8 +2,8 @@
   "solution": {
     "ember-cli": {
       "impact": "minor",
-      "oldVersion": "7.6.0-alpha.0",
-      "newVersion": "7.6.0-alpha.1",
+      "oldVersion": "7.7.0-alpha.0",
+      "newVersion": "7.7.0-alpha.1",
       "tagName": "alpha",
       "constraints": [
         {
@@ -17,14 +17,18 @@
         {
           "impact": "patch",
           "reason": "Has dependency `workspace:*` on @ember-tooling/classic-build-app-blueprint"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     },
     "@ember-tooling/classic-build-addon-blueprint": {
       "impact": "minor",
-      "oldVersion": "7.6.0-alpha.0",
-      "newVersion": "7.6.0-alpha.1",
+      "oldVersion": "7.7.0-alpha.0",
+      "newVersion": "7.7.0-alpha.1",
       "tagName": "alpha",
       "constraints": [
         {
@@ -36,8 +40,8 @@
     },
     "@ember-tooling/classic-build-app-blueprint": {
       "impact": "minor",
-      "oldVersion": "7.6.0-alpha.0",
-      "newVersion": "7.6.0-alpha.1",
+      "oldVersion": "7.7.0-alpha.0",
+      "newVersion": "7.7.0-alpha.1",
       "tagName": "alpha",
       "constraints": [
         {
@@ -54,5 +58,5 @@
       "oldVersion": "0.7.1"
     }
   },
-  "description": "## Release (2026-11-14)\n\n* ember-cli 7.6.0-alpha.1 (minor)\n* @ember-tooling/classic-build-addon-blueprint 7.6.0-alpha.1 (minor)\n* @ember-tooling/classic-build-app-blueprint 7.6.0-alpha.1 (minor)\n\n#### :rocket: Enhancement\n* `ember-cli`, `@ember-tooling/classic-build-addon-blueprint`, `@ember-tooling/classic-build-app-blueprint`\n  * [#11085](https://github.com/ember-cli/ember-cli/pull/11085) Prepare 7.6-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11083](https://github.com/ember-cli/ember-cli/pull/11083) Prepare 7.5-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11079](https://github.com/ember-cli/ember-cli/pull/11079) Promote Beta and update all dependencies for 7.4 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11080](https://github.com/ember-cli/ember-cli/pull/11080) Drop Node 20, add Node 26 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 2\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
+  "description": "## Release (2026-12-16)\n\n* ember-cli 7.7.0-alpha.1 (minor)\n* @ember-tooling/classic-build-addon-blueprint 7.7.0-alpha.1 (minor)\n* @ember-tooling/classic-build-app-blueprint 7.7.0-alpha.1 (minor)\n\n#### :rocket: Enhancement\n* `ember-cli`, `@ember-tooling/classic-build-addon-blueprint`, `@ember-tooling/classic-build-app-blueprint`\n  * [#11106](https://github.com/ember-cli/ember-cli/pull/11106) Prepare 7.7-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11103](https://github.com/ember-cli/ember-cli/pull/11103) Prepare 7.6-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11099](https://github.com/ember-cli/ember-cli/pull/11099) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### :house: Internal\n* `ember-cli`\n  * [#11104](https://github.com/ember-cli/ember-cli/pull/11104) Fix --no-lint-fix smoke test for the 7.6 beta blueprint ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 2\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
 }
