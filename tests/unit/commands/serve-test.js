@@ -105,6 +105,39 @@ describe('serve command', function () {
     });
   });
 
+  it('should throw error when strictPort is set in .ember-cli and the configured port is taken', function () {
+    command.settings = { port: 4200, strictPort: true };
+
+    return testServer({ port: '4200' }, function () {
+      return expect(command.validateAndRun()).to.be.rejected.then((err) => {
+        td.verify(tasks.Serve.prototype.run(), { ignoreExtraArgs: true, times: 0 });
+        expect(err.message).to.contain('is already in use.');
+      });
+    });
+  });
+
+  it('should throw error when --strict-port is passed and the port is taken', function () {
+    return testServer({ port: '4200' }, function () {
+      return expect(command.validateAndRun(['--port', '4200', '--strict-port'])).to.be.rejected.then((err) => {
+        td.verify(tasks.Serve.prototype.run(), { ignoreExtraArgs: true, times: 0 });
+        expect(err.message).to.contain('is already in use.');
+      });
+    });
+  });
+
+  it('still moves to the next port when strictPort is not set', function () {
+    command.settings = { port: 4200 };
+
+    return testServer({ port: '4200' }, function () {
+      return command.validateAndRun().then(function () {
+        let captor = td.matchers.captor();
+        td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
+        expect(captor.value.port).to.be.within(4201, 65535, 'has correct port');
+        expect(captor.value.strictPort).to.equal(false, 'strictPort defaults to off');
+      });
+    });
+  });
+
   it('has correct liveReloadPort', function () {
     return command.validateAndRun(['--port', '0', '--live-reload-port', '4001']).then(function () {
       let captor = td.matchers.captor();
