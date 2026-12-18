@@ -728,6 +728,13 @@ module.exports = {
           required: false
         },
         {
+          name: 'strict-port',
+          default: false,
+          description: 'Set to true to fail if the configured port is already in use, instead of using the next available port.',
+          key: 'strictPort',
+          required: false
+        },
+        {
           name: 'proxy',
           aliases: ['pr', 'pxy'],
           key: 'proxy',
