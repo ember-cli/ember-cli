@@ -105,6 +105,17 @@ describe('serve command', function () {
     });
   });
 
+  it('should throw error when the default port is configured in .ember-cli and taken', function () {
+    command.settings = { port: 4200 };
+
+    return testServer({ port: '4200' }, function () {
+      return expect(command.validateAndRun()).to.be.rejected.then((err) => {
+        td.verify(tasks.Serve.prototype.run(), { ignoreExtraArgs: true, times: 0 });
+        expect(err.message).to.contain('is already in use.');
+      });
+    });
+  });
+
   it('has correct liveReloadPort', function () {
     return command.validateAndRun(['--port', '0', '--live-reload-port', '4001']).then(function () {
       let captor = td.matchers.captor();
