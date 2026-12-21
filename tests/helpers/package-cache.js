@@ -2,7 +2,6 @@
 
 const fs = require('fs-extra');
 const path = require('path');
-const quickTemp = require('quick-temp');
 const { default: Configstore } = require('configstore');
 const CommandGenerator = require('./command-generator');
 const stableStringify = require('safe-stable-stringify');
@@ -21,6 +20,16 @@ doesn't matter if something is or isn't automatically installed in any of the
 cases where we use this.
 */
 let DEPENDENCY_KEYS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+
+function makeOrReuseTmpDir(dirs, label) {
+  if (dirs[label] != null) {
+    return dirs[label];
+  }
+
+  let tmpBase = path.join(process.cwd(), 'tmp');
+  fs.mkdirsSync(tmpBase);
+  return (dirs[label] = fs.mkdtempSync(path.join(tmpBase, `${label}-`)));
+}
 
 /**
  * The `npm` command helper.
@@ -319,7 +328,7 @@ module.exports = class PackageCache {
    */
   _writeManifest(label, type, manifest) {
     process.chdir(this.rootPath);
-    let outputDir = quickTemp.makeOrReuse(this.dirs, label);
+    let outputDir = makeOrReuseTmpDir(this.dirs, label);
     process.chdir(originalWorkingDirectory);
 
     this._conf.set(label, outputDir);
@@ -633,7 +642,9 @@ module.exports = class PackageCache {
    */
   destroy(label) {
     process.chdir(this.rootPath);
-    quickTemp.remove(this.dirs, label);
+    if (this.dirs[label] != null) {
+      fs.removeSync(this.dirs[label]);
+    }
     process.chdir(originalWorkingDirectory);
 
     this._conf.delete(label);
@@ -649,7 +660,7 @@ module.exports = class PackageCache {
    */
   clone(fromLabel, toLabel) {
     process.chdir(this.rootPath);
-    let outputDir = quickTemp.makeOrReuse(this.dirs, toLabel);
+    let outputDir = makeOrReuseTmpDir(this.dirs, toLabel);
     process.chdir(originalWorkingDirectory);
 
     this._conf.set(toLabel, outputDir);

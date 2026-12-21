@@ -24,7 +24,6 @@
     "markdown-it-terminal": "^0.4.0",
     "minimatch": "^10.1.1",
     "promise.hash.helper": "^1.0.8",
-    "quick-temp": "^0.1.9",
     "silent-error": "^1.1.1",
     "walk-sync": "^4.0.0"
   }
