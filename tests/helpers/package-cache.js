@@ -22,7 +22,7 @@ cases where we use this.
 let DEPENDENCY_KEYS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
 
 function makeOrReuseTmpDir(dirs, label) {
-  if (dirs[label] != null) {
+  if (dirs[label]) {
     return dirs[label];
   }
 
@@ -642,7 +642,7 @@ module.exports = class PackageCache {
    */
   destroy(label) {
     process.chdir(this.rootPath);
-    if (this.dirs[label] != null) {
+    if (this.dirs[label]) {
       fs.removeSync(this.dirs[label]);
     }
     process.chdir(originalWorkingDirectory);
