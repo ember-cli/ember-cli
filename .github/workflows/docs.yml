@@ -26,9 +26,9 @@ jobs:
       - uses: ./.github/actions/setup-environment
       - run: pnpm docs
       - name: Upload docs artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
-          name: docs (${{ github.event.inputs.version || github.ref }})
+          name: docs
           path: docs/build
   deploy:
     name: Deploy docs
@@ -41,9 +41,9 @@ jobs:
           ssh-key: ${{ secrets.DOCS_DEPLOY_KEY }}
           branch: master
       - name: Download docs artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v7
         with:
-          name: docs (${{ github.event.inputs.version || github.ref }})
+          name: docs
           path: api
       - name: Commit
         run: |
