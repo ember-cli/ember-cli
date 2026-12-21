@@ -2,6 +2,7 @@
 
 const symlinkOrCopySync = require('symlink-or-copy').sync;
 const path = require('path');
+const os = require('os');
 const fs = require('fs-extra');
 // eslint-disable-next-line n/no-unpublished-require
 const tmp = require('tmp-promise');
@@ -14,8 +15,11 @@ let root = path.resolve(__dirname, '..', '..');
 
 const PackageCache = require('../../tests/helpers/package-cache');
 
-const quickTemp = require('quick-temp');
 let dirs = {};
+
+function makeTmpDir(name) {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `${name}-`));
+}
 
 let runCommandOptions = {
   // Note: We must override the default logOnFailure logging, because we are
@@ -70,7 +74,7 @@ function createTestTargets(projectName, options) {
 Use createAndInstallTestTargets() which doesn't use a complicated packageCache system
 and relies on the pnpm store for caching instead.`);
 
-  let outputDir = quickTemp.makeOrReuse(dirs, projectName);
+  let outputDir = dirs[projectName] || (dirs[projectName] = makeTmpDir(projectName));
 
   options = options || {};
   options.command = options.command || 'new';
@@ -85,7 +89,8 @@ function teardownTestTargets() {
   // Remove all tmp directories created in this run.
   let dirKeys = Object.keys(dirs);
   for (let i = 0; i < dirKeys.length; i++) {
-    quickTemp.remove(dirs, dirKeys[i]);
+    fs.removeSync(dirs[dirKeys[i]]);
+    delete dirs[dirKeys[i]];
   }
 }
 
@@ -99,7 +104,11 @@ function teardownTestTargets() {
  */
 function linkDependencies(projectName) {
   let sourceFixture = dirs[projectName]; // original fixture for this acceptance test.
-  let runFixture = quickTemp.makeOrRemake(dirs, `${projectName}-clone`);
+  let cloneKey = `${projectName}-clone`;
+  if (dirs[cloneKey]) {
+    fs.removeSync(dirs[cloneKey]);
+  }
+  let runFixture = (dirs[cloneKey] = makeTmpDir(cloneKey));
 
   fs.copySync(sourceFixture, runFixture);
 
@@ -123,7 +132,11 @@ function linkDependencies(projectName) {
  */
 function cleanupRun(projectName) {
   process.chdir(root);
-  quickTemp.remove(dirs, `${projectName}-clone`);
+  let cloneKey = `${projectName}-clone`;
+  if (dirs[cloneKey]) {
+    fs.removeSync(dirs[cloneKey]);
+    delete dirs[cloneKey];
+  }
 }
 
 /**

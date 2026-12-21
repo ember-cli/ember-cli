@@ -1,9 +1,9 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const util = require('util');
 const { applyPatch, createPatch } = require('diff');
-const quickTemp = require('quick-temp');
 const path = require('path');
 const SilentError = require('silent-error');
 const openEditor = require('./open-editor');
@@ -16,7 +16,7 @@ class EditFileDiff {
   constructor(options) {
     this.info = options.info;
 
-    quickTemp.makeOrRemake(this, 'tmpDifferenceDir');
+    this.tmpDifferenceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'edit-file-diff-'));
   }
 
   edit() {
@@ -30,7 +30,7 @@ class EditFileDiff {
   }
 
   cleanUp() {
-    quickTemp.remove(this, 'tmpDifferenceDir');
+    fs.rmSync(this.tmpDifferenceDir, { recursive: true, force: true });
   }
 
   applyPatch(resultHash) {
