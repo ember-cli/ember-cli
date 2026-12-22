@@ -160,6 +160,7 @@ ember serve <options...>
     aliases: -p <value>
   --host (String) Listens on all interfaces by default
     aliases: -H <value>
+  --strict-port (Boolean) (Default: false) Set to true to fail if the configured port is already in use, instead of using the next available port.
   --proxy (String)
     aliases: -pr <value>, -pxy <value>
   --proxy-in-timeout (Number) (Default: 120000) When using --proxy: timeout (in ms) for incoming requests
