@@ -2,13 +2,17 @@
   "solution": {
     "ember-cli": {
       "impact": "minor",
-      "oldVersion": "7.7.0-alpha.0",
-      "newVersion": "7.7.0-alpha.1",
+      "oldVersion": "7.7.0-alpha.1",
+      "newVersion": "7.7.0-alpha.2",
       "tagName": "alpha",
       "constraints": [
         {
           "impact": "minor",
           "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
+          "impact": "patch",
+          "reason": "Has dependency `workspace:*` on @ember-tooling/blueprint-model"
         },
         {
           "impact": "patch",
@@ -26,27 +30,27 @@
       "pkgJSONPath": "./package.json"
     },
     "@ember-tooling/classic-build-addon-blueprint": {
-      "impact": "minor",
-      "oldVersion": "7.7.0-alpha.0",
-      "newVersion": "7.7.0-alpha.1",
+      "impact": "patch",
+      "oldVersion": "7.7.0-alpha.1",
+      "newVersion": "7.7.0-alpha.2",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Has dependency `workspace:*` on @ember-tooling/blueprint-model"
         }
       ],
       "pkgJSONPath": "./packages/addon-blueprint/package.json"
     },
     "@ember-tooling/classic-build-app-blueprint": {
-      "impact": "minor",
-      "oldVersion": "7.7.0-alpha.0",
-      "newVersion": "7.7.0-alpha.1",
+      "impact": "patch",
+      "oldVersion": "7.7.0-alpha.1",
+      "newVersion": "7.7.0-alpha.2",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Has dependency `workspace:*` on @ember-tooling/blueprint-model"
         }
       ],
       "pkgJSONPath": "./packages/app-blueprint/package.json"
@@ -55,8 +59,18 @@
       "oldVersion": "0.3.0"
     },
     "@ember-tooling/blueprint-model": {
-      "oldVersion": "0.7.1"
+      "impact": "minor",
+      "oldVersion": "0.7.1",
+      "newVersion": "0.8.0",
+      "tagName": "latest",
+      "constraints": [
+        {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        }
+      ],
+      "pkgJSONPath": "./packages/blueprint-model/package.json"
     }
   },
-  "description": "## Release (2026-12-16)\n\n* ember-cli 7.7.0-alpha.1 (minor)\n* @ember-tooling/classic-build-addon-blueprint 7.7.0-alpha.1 (minor)\n* @ember-tooling/classic-build-app-blueprint 7.7.0-alpha.1 (minor)\n\n#### :rocket: Enhancement\n* `ember-cli`, `@ember-tooling/classic-build-addon-blueprint`, `@ember-tooling/classic-build-app-blueprint`\n  * [#11106](https://github.com/ember-cli/ember-cli/pull/11106) Prepare 7.7-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11103](https://github.com/ember-cli/ember-cli/pull/11103) Prepare 7.6-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#11099](https://github.com/ember-cli/ember-cli/pull/11099) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### :house: Internal\n* `ember-cli`\n  * [#11104](https://github.com/ember-cli/ember-cli/pull/11104) Fix --no-lint-fix smoke test for the 7.6 beta blueprint ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 2\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
+  "description": "## Release (2026-12-22)\n\n* ember-cli 7.7.0-alpha.2 (minor)\n* @ember-tooling/classic-build-addon-blueprint 7.7.0-alpha.2 (patch)\n* @ember-tooling/classic-build-app-blueprint 7.7.0-alpha.2 (patch)\n* @ember-tooling/blueprint-model 0.8.0 (minor)\n\n#### :rocket: Enhancement\n* `ember-cli`\n  * [#11115](https://github.com/ember-cli/ember-cli/pull/11115) Replace `portfinder` with smaller `get-port` ([@gameroman](https://github.com/gameroman))\n  * [#11113](https://github.com/ember-cli/ember-cli/pull/11113) Replace `os-locale` with native `Intl` ([@gameroman](https://github.com/gameroman))\n* `ember-cli`, `@ember-tooling/blueprint-model`\n  * [#11112](https://github.com/ember-cli/ember-cli/pull/11112) Replace `quick-temp` with native `fs.mkdtemp` ([@gameroman](https://github.com/gameroman))\n\n#### :house: Internal\n* `ember-cli`\n  * [#11111](https://github.com/ember-cli/ember-cli/pull/11111) [INTERNAL] Remove unused docs workflow ([@zip1337](https://github.com/zip1337))\n\n#### Committers: 2\n- Roman ([@gameroman](https://github.com/gameroman))\n- zip1337 ([@zip1337](https://github.com/zip1337))\n"
 }

@@ -1,5 +1,27 @@
 # ember-cli Changelog
 
+## Release (2026-12-22)
+
+* ember-cli 7.7.0-alpha.2 (minor)
+* @ember-tooling/classic-build-addon-blueprint 7.7.0-alpha.2 (patch)
+* @ember-tooling/classic-build-app-blueprint 7.7.0-alpha.2 (patch)
+* @ember-tooling/blueprint-model 0.8.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-cli`
+  * [#11115](https://github.com/ember-cli/ember-cli/pull/11115) Replace `portfinder` with smaller `get-port` ([@gameroman](https://github.com/gameroman))
+  * [#11113](https://github.com/ember-cli/ember-cli/pull/11113) Replace `os-locale` with native `Intl` ([@gameroman](https://github.com/gameroman))
+* `ember-cli`, `@ember-tooling/blueprint-model`
+  * [#11112](https://github.com/ember-cli/ember-cli/pull/11112) Replace `quick-temp` with native `fs.mkdtemp` ([@gameroman](https://github.com/gameroman))
+
+#### :house: Internal
+* `ember-cli`
+  * [#11111](https://github.com/ember-cli/ember-cli/pull/11111) [INTERNAL] Remove unused docs workflow ([@zip1337](https://github.com/zip1337))
+
+#### Committers: 2
+- Roman ([@gameroman](https://github.com/gameroman))
+- zip1337 ([@zip1337](https://github.com/zip1337))
+
 ## Release (2026-12-16)
 
 * ember-cli 7.7.0-alpha.1 (minor)
