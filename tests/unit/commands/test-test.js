@@ -9,6 +9,7 @@ const Task = require('../../../lib/models/task');
 const TestCommand = require('../../../lib/commands/test');
 const td = require('testdouble');
 const http = require('http');
+const { clearLockedPorts } = require('get-port');
 
 describe('test command', function () {
   this.timeout(30000);
@@ -47,6 +48,7 @@ describe('test command', function () {
   });
 
   afterEach(function () {
+    clearLockedPorts();
     td.reset();
   });
 

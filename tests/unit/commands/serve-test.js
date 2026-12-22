@@ -5,7 +5,7 @@ const EOL = require('os').EOL;
 const commandOptions = require('../../factories/command-options');
 const Task = require('../../../lib/models/task');
 const td = require('testdouble');
-const getPort = require('get-port').default;
+const { default: getPort, clearLockedPorts } = require('get-port');
 
 const ServeCommand = require('../../../lib/commands/serve');
 
@@ -41,6 +41,7 @@ describe('serve command', function () {
 
   it('setting --port without --live-reload-port', function () {
     return getPort().then(function (port) {
+      clearLockedPorts();
       return command.validateAndRun(['--port', `${port}`]).then(function () {
         let captor = td.matchers.captor();
         td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
@@ -52,6 +53,7 @@ describe('serve command', function () {
 
   it('setting both --port and --live-reload-port', function () {
     return getPort().then(function (port) {
+      clearLockedPorts();
       return command.validateAndRun(['--port', `${port}`, '--live-reload-port', '8005']).then(function () {
         let captor = td.matchers.captor();
         td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
