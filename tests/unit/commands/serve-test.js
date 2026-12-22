@@ -5,7 +5,7 @@ const EOL = require('os').EOL;
 const commandOptions = require('../../factories/command-options');
 const Task = require('../../../lib/models/task');
 const td = require('testdouble');
-const { getPortPromise } = require('portfinder');
+const { default: getPort, clearLockedPorts } = require('get-port');
 
 const ServeCommand = require('../../../lib/commands/serve');
 
@@ -40,7 +40,8 @@ describe('serve command', function () {
   });
 
   it('setting --port without --live-reload-port', function () {
-    return getPortPromise().then(function (port) {
+    return getPort().then(function (port) {
+      clearLockedPorts();
       return command.validateAndRun(['--port', `${port}`]).then(function () {
         let captor = td.matchers.captor();
         td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
@@ -51,7 +52,8 @@ describe('serve command', function () {
   });
 
   it('setting both --port and --live-reload-port', function () {
-    return getPortPromise().then(function (port) {
+    return getPort().then(function (port) {
+      clearLockedPorts();
       return command.validateAndRun(['--port', `${port}`, '--live-reload-port', '8005']).then(function () {
         let captor = td.matchers.captor();
         td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
@@ -61,23 +63,21 @@ describe('serve command', function () {
     });
   });
 
-  // Allocate opts.port on opts.host if it is available (which we check through getPortPromise)
+  // Allocate opts.port on opts.host if it is available (which we check through getPort)
   let testServer = function (opts, test) {
     let server = require('http').createServer(function () {});
-    return getPortPromise({
-      ...opts,
-      stopPort: opts.port,
-    })
-      .then(() =>
-        new Promise(function (resolve) {
-          server.listen(opts.port, opts.host, () => resolve(test()));
-        }).finally(() => new Promise((resolve) => server.close(() => resolve())))
-      )
-      .catch(() => test());
+    return getPort(opts).then(function (port) {
+      if (port !== opts.port) {
+        return test();
+      }
+      return new Promise(function (resolve) {
+        server.listen(opts.port, opts.host, () => resolve(test()));
+      }).finally(() => new Promise((resolve) => server.close(() => resolve())));
+    });
   };
 
   it('should throw error when -p PORT is taken', function () {
-    return testServer({ port: '32773' }, function () {
+    return testServer({ port: 32773 }, function () {
       return expect(command.validateAndRun(['--port', '32773'])).to.be.rejected.then((err) => {
         td.verify(tasks.Serve.prototype.run(), { ignoreExtraArgs: true, times: 0 });
         expect(err.message).to.contain('is already in use.');
@@ -86,7 +86,7 @@ describe('serve command', function () {
   });
 
   it('should throw descriptive error when -p PORT is taken and PORT < 1024', function () {
-    return testServer({ port: '1000' }, function () {
+    return testServer({ port: 1000 }, function () {
       return expect(command.validateAndRun(['--port', '1000'])).to.be.rejected.then((err) => {
         td.verify(tasks.Serve.prototype.run(), { ignoreExtraArgs: true, times: 0 });
         expect(err.message).to.contain('you do not have permission');
@@ -95,7 +95,7 @@ describe('serve command', function () {
   });
 
   it('allows OS to choose port by default', function () {
-    return testServer({ port: '4200' }, function () {
+    return testServer({ port: 4200 }, function () {
       return command.validateAndRun().then(function () {
         let captor = td.matchers.captor();
         td.verify(tasks.Serve.prototype.run(captor.capture()), { times: 1 });
