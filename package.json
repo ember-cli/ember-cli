@@ -114,7 +114,6 @@
     "morgan": "^1.12.1",
     "nopt": "^3.0.6",
     "npm-package-arg": "^13.0.2",
-    "os-locale": "^6.0.2",
     "p-defer": "^4.0.1",
     "portfinder": "^1.0.38",
     "promise-map-series": "^0.3.0",
