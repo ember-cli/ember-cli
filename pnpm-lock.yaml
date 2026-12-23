@@ -77,8 +77,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       chalk:
-        specifier: ^5.6.2
-        version: 5.6.2
+        specifier: ^6.0.1
+        version: 6.0.1
       ci-info:
         specifier: ^4.5.0
         version: 4.5.0
@@ -237,7 +237,7 @@ importers:
         version: 1.3.1
       testem:
         specifier: ^3.21.5
-        version: 3.21.5(@babel/core@7.29.0)(bufferutil@4.0.8)(ejs@3.1.10)(handlebars@4.7.8)(underscore@1.13.7)(utf-8-validate@5.0.10)
+        version: 3.21.5(@babel/core@7.26.0)(bufferutil@4.0.8)(ejs@3.1.10)(handlebars@4.7.8)(underscore@1.13.7)(utf-8-validate@5.0.10)
       tiny-lr:
         specifier: ^2.0.0
         version: 2.0.0
@@ -363,8 +363,8 @@ importers:
         specifier: workspace:*
         version: link:../blueprint-model
       chalk:
-        specifier: ^5.6.2
-        version: 5.6.2
+        specifier: ^6.0.1
+        version: 6.0.1
       ember-cli-normalize-entity-name:
         specifier: ^1.0.0
         version: 1.0.0
@@ -393,8 +393,8 @@ importers:
         specifier: workspace:*
         version: link:../blueprint-model
       chalk:
-        specifier: ^5.6.2
-        version: 5.6.2
+        specifier: ^6.0.1
+        version: 6.0.1
       ember-cli-string-utils:
         specifier: ^1.1.0
         version: 1.1.0
@@ -407,8 +407,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       chalk:
-        specifier: ^5.6.2
-        version: 5.6.2
+        specifier: ^6.0.1
+        version: 6.0.1
       content-tag:
         specifier: ^4.0.0
         version: 4.3.0
@@ -1804,6 +1804,10 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
+    engines: {node: '>=22'}
+
   char-regex@1.0.2:
     resolution: {integrity: sha512-kWWXztvZ5SBQV+eRgKFeh8q5sLuZY2+8WUIzlxWVTg+oGwY14qylx1KbKzHd8P6ZYkAg0xyIDU9JMHhyJMZ1jw==}
     engines: {node: '>=10'}
@@ -3118,6 +3122,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@5.0.15:
     resolution: {integrity: sha512-c9IPMazfRITpmAAKi22dK1VKxGDX9ehhqfABDriL/lzO92xcUKEJPQHrVA/2YHSNFB4iFlykVmWvwo48nr3OxA==}
@@ -7842,6 +7847,8 @@ snapshots:
 
   chalk@5.6.2: {}
 
+  chalk@6.0.1: {}
+
   char-regex@1.0.2: {}
 
   chardet@0.7.0: {}
@@ -8038,9 +8045,9 @@ snapshots:
       ora: 3.4.0
       through2: 3.0.2
 
-  consolidate@1.0.4(@babel/core@7.29.0)(ejs@3.1.10)(handlebars@4.7.8)(lodash@4.18.1)(mustache@4.2.0)(underscore@1.13.7):
+  consolidate@1.0.4(@babel/core@7.26.0)(ejs@3.1.10)(handlebars@4.7.8)(lodash@4.18.1)(mustache@4.2.0)(underscore@1.13.7):
     optionalDependencies:
-      '@babel/core': 7.29.0
+      '@babel/core': 7.26.0
       ejs: 3.1.10
       handlebars: 4.7.8
       lodash: 4.18.1
@@ -11855,7 +11862,7 @@ snapshots:
       stringify-object-es5: 2.5.0
       theredoc: 1.0.0
 
-  testem@3.21.5(@babel/core@7.29.0)(bufferutil@4.0.8)(ejs@3.1.10)(handlebars@4.7.8)(underscore@1.13.7)(utf-8-validate@5.0.10):
+  testem@3.21.5(@babel/core@7.26.0)(bufferutil@4.0.8)(ejs@3.1.10)(handlebars@4.7.8)(underscore@1.13.7)(utf-8-validate@5.0.10):
     dependencies:
       '@xmldom/xmldom': 0.9.10
       backbone: 1.6.1
@@ -11863,7 +11870,7 @@ snapshots:
       chokidar: 5.0.0
       commander: 14.0.3
       compression: 1.8.2
-      consolidate: 1.0.4(@babel/core@7.29.0)(ejs@3.1.10)(handlebars@4.7.8)(lodash@4.18.1)(mustache@4.2.0)(underscore@1.13.7)
+      consolidate: 1.0.4(@babel/core@7.26.0)(ejs@3.1.10)(handlebars@4.7.8)(lodash@4.18.1)(mustache@4.2.0)(underscore@1.13.7)
       execa: 9.6.1
       express: 5.3.0
       glob: 13.0.7
