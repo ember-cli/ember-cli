@@ -87,7 +87,6 @@
     "ember-cli-preprocess-registry": "^5.0.1",
     "ember-cli-string-utils": "^1.1.0",
     "empathic": "2.1.0",
-    "ensure-posix-path": "^1.1.1",
     "execa": "^9.6.1",
     "exit": "^0.1.2",
     "express": "^5.3.0",
