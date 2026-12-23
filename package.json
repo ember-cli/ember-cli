@@ -97,7 +97,7 @@
     "get-caller-file": "^2.0.5",
     "get-port": "^7.2.0",
     "git-repo-info": "^2.1.1",
-    "glob": "^13.0.7",
+    "glob": "^15.0.9",
     "heimdalljs": "^0.2.6",
     "heimdalljs-fs-monitor": "^1.1.2",
     "heimdalljs-graph": "^1.0.0",
