@@ -1,5 +1,18 @@
 # ember-cli Changelog
 
+## Release (2026-12-23)
+
+* ember-cli 7.7.0-alpha.3 (minor)
+
+#### :rocket: Enhancement
+* `ember-cli`
+  * [#11120](https://github.com/ember-cli/ember-cli/pull/11120) Replace `ensure-posix-path` with native `.replaceAll` ([@gameroman](https://github.com/gameroman))
+  * [#11119](https://github.com/ember-cli/ember-cli/pull/11119) Replace `find-up` with `empathic` ([@gameroman](https://github.com/gameroman))
+  * [#11116](https://github.com/ember-cli/ember-cli/pull/11116) Replace `p-defer` with native `Promise.withResolvers` ([@gameroman](https://github.com/gameroman))
+
+#### Committers: 1
+- Roman ([@gameroman](https://github.com/gameroman))
+
 ## Release (2026-12-22)
 
 * ember-cli 7.7.0-alpha.2 (minor)
