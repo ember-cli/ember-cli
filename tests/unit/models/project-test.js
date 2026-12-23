@@ -10,6 +10,7 @@ const { expect } = require('chai');
 const emberCLIVersion = require('../../../lib/utilities/version-utils').emberCLIVersion;
 const td = require('testdouble');
 const MockCLI = require('../../helpers/mock-cli');
+const FixturifyProject = require('../../helpers/fixturify-project');
 
 describe('models/project.js', function () {
   let project, projectPath, packageContents;
@@ -237,6 +238,43 @@ describe('models/project.js', function () {
         let actual = project.config('development');
         expect(actual).to.deep.equal(expected);
       });
+    });
+  });
+
+  describe('Project.prototype.config called by an addon that is being instantiated', function () {
+    let fixturifyProject;
+
+    beforeEach(async function () {
+      fixturifyProject = new FixturifyProject('test-app', '0.0.0');
+      fixturifyProject.addFiles({
+        config: { 'environment.js': 'module.exports = () => ({ fromApp: true });' },
+      });
+      fixturifyProject.addAddon('reads-config', '1.0.0', {
+        additionalContent: `setupPreprocessorRegistry() { this.project.config('development'); },`,
+      });
+      fixturifyProject.addAddon('supplies-config', '1.0.0', {
+        additionalContent: 'config() { return { fromAddon: true }; },',
+      });
+
+      project = await fixturifyProject.buildProjectModel();
+    });
+
+    afterEach(function () {
+      fixturifyProject.dispose();
+    });
+
+    it('does not memoize the config without the addons config', function () {
+      project.initializeAddons();
+
+      expect(project.config('development')).to.deep.equal({ fromApp: true, fromAddon: true });
+    });
+
+    it('memoizes the config that triggered the instantiation', function () {
+      let config = project.config('development');
+      expect(config).to.deep.equal({ fromApp: true, fromAddon: true });
+
+      project.configWithoutCache = () => expect.fail('config was not memoized');
+      expect(project.config('development')).to.deep.equal(config);
     });
   });
 
