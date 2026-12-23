@@ -205,9 +205,6 @@ importers:
       npm-package-arg:
         specifier: ^13.0.2
         version: 13.0.2
-      p-defer:
-        specifier: ^4.0.1
-        version: 4.0.1
       promise-map-series:
         specifier: ^0.3.0
         version: 0.3.0
@@ -4431,10 +4428,6 @@ packages:
   p-defer@1.0.0:
     resolution: {integrity: sha512-wB3wfAxZpk2AzOfUMJNL+d36xothRSyj8EXOa4f6GMqYDN9BJaaSISbsk+wS9abmnebVw95C2Kb5t85UmpCxuw==}
     engines: {node: '>=4'}
-
-  p-defer@4.0.1:
-    resolution: {integrity: sha512-Mr5KC5efvAK5VUptYEIopP1bakB85k2IWXaRC0rsh1uwn1L6M0LVml8OIQ4Gudg4oyZakf7FmeRLkMMtZW1i5A==}
-    engines: {node: '>=12'}
 
   p-filter@2.1.0:
     resolution: {integrity: sha512-ZBxxZ5sL2HghephhpGAQdoskxplTwr7ICaehZwLIlfL6acuVgZPm8yBNuRAFBGEqtD/hmUeq9eqLg2ys9Xr/yw==}
@@ -10766,8 +10759,6 @@ snapshots:
   outvariant@1.4.3: {}
 
   p-defer@1.0.0: {}
-
-  p-defer@4.0.1: {}
 
   p-filter@2.1.0:
     dependencies:
