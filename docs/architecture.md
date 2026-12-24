@@ -339,7 +339,7 @@ An advantage of asynchronous operations is that libraries can use it to
 offer increased reliability. For example the popular file deletion library
 rimraf uses `setTimeout` and a limited amount of retries after increasing
 time intervals to [mitigate EBUSY errors on
-windows](https://github.com/isaacs/rimraf/blob/master/rimraf.js#L20-L27).
+windows](https://github.com/isaacs/rimraf/blob/v2.2.6/rimraf.js#L20-L27).
 Also, libraries can use asynchronicity to offload work onto worker threads. By
 providing an asynchronous API, fixes and optimizations can be implemented
 transparently without breaking API compatibility.
