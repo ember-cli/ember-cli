@@ -1,7 +1,7 @@
 'use strict';
 
 const { expect } = require('chai');
-const Funnel = require('broccoli-funnel');
+const { Funnel } = require('broccoli-funnel');
 const DefaultPackager = require('../../../../lib/broccoli/default-packager');
 const broccoliTestHelper = require('broccoli-test-helper');
 const defaultPackagerHelpers = require('../../../helpers/default-packager');
@@ -62,7 +62,7 @@ describe('Default Packager: Process Javascript', function () {
     addons: [
       {
         treeForAddon(tree) {
-          const Funnel = require('broccoli-funnel');
+          const { Funnel } = require('broccoli-funnel');
           return new Funnel(tree, {
             destDir: 'modules/my-addon',
           });

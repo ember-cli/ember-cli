@@ -1,7 +1,7 @@
 'use strict';
 
 const stew = require('broccoli-stew');
-const Funnel = require('broccoli-funnel');
+const { Funnel } = require('broccoli-funnel');
 const { expect } = require('chai');
 const DefaultPackager = require('../../../../lib/broccoli/default-packager');
 const broccoliTestHelper = require('broccoli-test-helper');
