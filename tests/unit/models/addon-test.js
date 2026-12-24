@@ -161,27 +161,27 @@ describe('models/addon.js', function () {
       describe('trees for its treePaths', function () {
         it('app', function () {
           let tree = addon.treeFor('app');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
 
         it('styles', function () {
           let tree = addon.treeFor('styles');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
 
         it('templates', function () {
           let tree = addon.treeFor('templates');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
 
         it('addon-templates', function () {
           let tree = addon.treeFor('addon-templates');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
 
         it('vendor', function () {
           let tree = addon.treeFor('vendor');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
 
         it('addon', function () {
@@ -206,7 +206,7 @@ describe('models/addon.js', function () {
           };
           addon.app = app;
           let tree = addon.treeFor('addon');
-          expect(typeof (tree.read || tree.rebuild)).to.equal('function');
+          expect(typeof tree.build).to.equal('function');
         });
       });
 
