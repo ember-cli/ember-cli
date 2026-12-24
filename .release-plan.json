@@ -1,14 +1,14 @@
 {
   "solution": {
     "ember-cli": {
-      "impact": "minor",
-      "oldVersion": "7.7.0-alpha.2",
-      "newVersion": "7.7.0-alpha.3",
+      "impact": "patch",
+      "oldVersion": "7.7.0-alpha.3",
+      "newVersion": "7.7.0-alpha.4",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :memo: Documentation"
         }
       ],
       "pkgJSONPath": "./package.json"
@@ -26,5 +26,5 @@
       "oldVersion": "0.8.0"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* ember-cli 7.7.0-alpha.3 (minor)\n\n#### :rocket: Enhancement\n* `ember-cli`\n  * [#11120](https://github.com/ember-cli/ember-cli/pull/11120) Replace `ensure-posix-path` with native `.replaceAll` ([@gameroman](https://github.com/gameroman))\n  * [#11119](https://github.com/ember-cli/ember-cli/pull/11119) Replace `find-up` with `empathic` ([@gameroman](https://github.com/gameroman))\n  * [#11116](https://github.com/ember-cli/ember-cli/pull/11116) Replace `p-defer` with native `Promise.withResolvers` ([@gameroman](https://github.com/gameroman))\n\n#### Committers: 1\n- Roman ([@gameroman](https://github.com/gameroman))\n"
+  "description": "## Release (2026-12-24)\n\n* ember-cli 7.7.0-alpha.4 (patch)\n\n#### :memo: Documentation\n* `ember-cli`\n  * [#11122](https://github.com/ember-cli/ember-cli/pull/11122) Fix the rimraf link in the architecture docs ([@ZadhidPowell](https://github.com/ZadhidPowell))\n\n#### Committers: 1\n- Zadhid Powell ([@ZadhidPowell](https://github.com/ZadhidPowell))\n"
 }

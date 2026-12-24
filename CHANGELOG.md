@@ -1,5 +1,16 @@
 # ember-cli Changelog
 
+## Release (2026-12-24)
+
+* ember-cli 7.7.0-alpha.4 (patch)
+
+#### :memo: Documentation
+* `ember-cli`
+  * [#11122](https://github.com/ember-cli/ember-cli/pull/11122) Fix the rimraf link in the architecture docs ([@ZadhidPowell](https://github.com/ZadhidPowell))
+
+#### Committers: 1
+- Zadhid Powell ([@ZadhidPowell](https://github.com/ZadhidPowell))
+
 ## Release (2026-12-23)
 
 * ember-cli 7.7.0-alpha.3 (minor)
