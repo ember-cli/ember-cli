@@ -21,6 +21,7 @@ const intersection = require('lodash/intersection');
 const cloneDeep = require('lodash/cloneDeep');
 const compact = require('lodash/compact');
 const sortBy = require('lodash/sortBy');
+const pick = require('lodash/pick');
 const walkSync = require('walk-sync');
 const SilentError = require('silent-error');
 const CoreObject = require('core-object');
@@ -1220,7 +1221,11 @@ let Blueprint = CoreObject.extend({
     let taskOptions = {
       packages: [],
       extraArgs: options.extraArgs || [],
-      blueprintOptions: options.blueprintOptions || {},
+      // The addon's blueprint needs these to know if its TypeScript files should be transpiled to JS.
+      blueprintOptions: {
+        ...pick(this.options, ['typescript', 'isTypeScriptProject']),
+        ...options.blueprintOptions,
+      },
     };
 
     let packages = options.packages;

@@ -1191,12 +1191,52 @@ describe('Blueprint', function () {
           'baz-bat@0.0.1',
         ],
         extraArgs: ['baz'],
-        blueprintOptions: '-foo',
+        blueprintOptions: { save: true },
       });
 
       expect(pkg).to.deep.equal(['foo-bar@1.0.0', 'stuff-things', 'baz-bat@0.0.1']);
       expect(args).to.deep.equal(['baz']);
-      expect(bluOpts).to.equal('-foo');
+      expect(bluOpts).to.deep.equal({ save: true });
+    });
+
+    it('calls the task with the TypeScript options of the blueprint', function () {
+      let bluOpts;
+
+      AddonInstallTask = class extends Task {
+        run(options) {
+          bluOpts = options['blueprintOptions'];
+        }
+      };
+
+      blueprint.options = { typescript: true, isTypeScriptProject: true, dryRun: false };
+
+      blueprint.addAddonsToProject({ packages: ['foo-bar'] });
+      expect(bluOpts).to.deep.equal({ typescript: true, isTypeScriptProject: true });
+
+      blueprint.addAddonsToProject({ packages: ['foo-bar'], blueprintOptions: { save: true } });
+      expect(bluOpts).to.deep.equal({ typescript: true, isTypeScriptProject: true, save: true });
+
+      blueprint.addAddonToProject('foo-bar');
+      expect(bluOpts).to.deep.equal({ typescript: true, isTypeScriptProject: true });
+    });
+
+    it('does not override TypeScript options passed in `blueprintOptions`', function () {
+      let bluOpts;
+
+      AddonInstallTask = class extends Task {
+        run(options) {
+          bluOpts = options['blueprintOptions'];
+        }
+      };
+
+      blueprint.options = { isTypeScriptProject: true };
+
+      blueprint.addAddonsToProject({
+        packages: ['foo-bar'],
+        blueprintOptions: { typescript: false, isTypeScriptProject: false },
+      });
+
+      expect(bluOpts).to.deep.equal({ typescript: false, isTypeScriptProject: false });
     });
 
     it('writes information to the ui log for a single package', function () {
