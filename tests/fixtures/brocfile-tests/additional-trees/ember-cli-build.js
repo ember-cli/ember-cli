@@ -1,5 +1,5 @@
 const EmberApp = require('ember-cli/lib/broccoli/ember-app');
-const Funnel = require('broccoli-funnel');
+const { Funnel } = require('broccoli-funnel');
 const { isExperimentEnabled } = require('@ember-tooling/blueprint-model/utilities/experiments');
 
 module.exports = function (defaults) {

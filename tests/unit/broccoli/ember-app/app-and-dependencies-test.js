@@ -143,7 +143,7 @@ describe('EmberApp#appAndDependencies', function () {
     let addon = app.project.findAddonByName('my-addon');
 
     addon.treeForAddon = (tree) => {
-      const Funnel = require('broccoli-funnel');
+      const { Funnel } = require('broccoli-funnel');
       return new Funnel(tree, {
         destDir: 'modules/my-addon',
       });

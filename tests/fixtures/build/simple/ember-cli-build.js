@@ -1,6 +1,6 @@
 const mergeTrees = require('broccoli-merge-trees');
 const concat = require('broccoli-concat');
-const funnel = require('broccoli-funnel');
+const funnel = require('broccoli-funnel').default;
 
 module.exports = function() {
     const txt = funnel('app', {
