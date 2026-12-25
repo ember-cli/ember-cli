@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const ciInfo = require('ci-info');
 const fs = require('fs-extra');
 const Project = require('../../../lib/models/project');
 const Addon = require('../../../lib/models/addon');
@@ -675,6 +676,31 @@ describe('models/project.js', function () {
   });
 
   describe('Project.closestSync', function () {
+    describe('default UI', function () {
+      beforeEach(function () {
+        projectPath = path.resolve(__dirname, '../../fixtures/app/nested-project/actual-project');
+        td.replace(process, 'env', { ...process.env, TERM: 'xterm' });
+      });
+
+      afterEach(function () {
+        td.reset();
+      });
+
+      it('uses CI mode for providers detected without a CI variable', function () {
+        delete process.env.CI;
+        td.replace(ciInfo, 'isCI', true);
+
+        expect(Project.closestSync(projectPath).ui.ci).to.equal(true);
+      });
+
+      it('respects an explicit CI opt-out', function () {
+        process.env.CI = 'false';
+        td.replace(ciInfo, 'isCI', false);
+
+        expect(Project.closestSync(projectPath).ui.ci).to.equal(false);
+      });
+    });
+
     it('should use the `actual-project` specified by `ember-addon.projectRoot` in the top-level `package.json`', function () {
       let cli = new MockCLI();
       projectPath = path.resolve(__dirname, '../../fixtures/app/nested-project');
