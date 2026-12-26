@@ -78,7 +78,7 @@ jobs:
         blueprint: ["addon", "app"]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
       - name: "Configure Git"
         run: |
@@ -99,7 +99,7 @@ jobs:
         variant: ["javascript", "typescript"]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-environment
       - name: "Configure Git"
         run: |
