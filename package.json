@@ -134,7 +134,7 @@
     "yam": "^1.0.0"
   },
   "devDependencies": {
-    "broccoli-plugin": "^4.0.7",
+    "broccoli-plugin": "^6.0.0",
     "broccoli-test-helper": "^2.0.0",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
